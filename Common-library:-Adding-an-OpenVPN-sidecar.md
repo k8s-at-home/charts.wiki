@@ -7,6 +7,8 @@ This example shows how to add an OpenVPN sidecar to our [qBittorrent Helm chart]
 ##### Example values.yaml:
 Below is an annotated example `values.yaml` that will result in a qBittorrent container with **all** its traffic routed through a VPN. In order to have functioning ingress and/or probes, it might be required to open certain networks or ports on the VPN firewall. That is beyond the scope of this document. Please refer to the [OpenVPN client image](https://github.com/dperson/openvpn-client) for more details on these environment variables.
 
+Note, that the 'WAIT_FOR_VPN` is specifically supported by our own qBittorrent image, and that it will not work for other images by default.
+
 ```yaml
 image:
   repository: k8sathome/qbittorrent
@@ -23,6 +25,7 @@ persistence:
     enabled: true
     emptyDir: true
     mountPath: /config
+
   # This should be enabled so that both the qBittorrent and OpenVPN container have access to a shared volume mounted to /shared.
   # It will be used to communicate between the two containers.
   shared:
