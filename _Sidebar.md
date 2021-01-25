@@ -2,4 +2,4 @@
 #### Features
 
 #### Examples
-- Adding an OpenVPN Sidecar
+- [Adding an OpenVPN Sidecar](https://github.com/k8s-at-home/charts/wiki/Common-library:-Adding-an-OpenVPN-sidecar)
