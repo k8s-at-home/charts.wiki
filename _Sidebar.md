@@ -1,4 +1,7 @@
 ### Common library chart
+
+#### Getting started
+
 #### Features
 
 #### Examples
