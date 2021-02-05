@@ -2,7 +2,7 @@
 
 #### Getting started
 
-[Background](https://github.com/k8s-at-home/charts/wiki/Background)
+[Background](https://github.com/k8s-at-home/charts/wiki/Common-library:-Background)
 
 #### Features
 
