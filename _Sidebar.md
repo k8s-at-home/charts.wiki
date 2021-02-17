@@ -1,7 +1,6 @@
 ### ⎈ Helm Charts ⎈
 
 - [Home](https://github.com/k8s-at-home/charts/wiki)
-
 - [Common library](https://github.com/k8s-at-home/charts/wiki/Common-library)
   - [Background](https://github.com/k8s-at-home/charts/wiki/Common-library:-Background)
     - [Background](https://github.com/k8s-at-home/charts/wiki/Common-library:-Background)
