@@ -4,10 +4,9 @@
 
 - [Background](https://github.com/k8s-at-home/charts/wiki/Common-library:-Background)
 
-##### Development
-
-- [Dependencies](https://github.com/k8s-at-home/charts/wiki/Common-library:-Dependencies)
-- [Creating a chart](https://github.com/k8s-at-home/charts/wiki/Common-library:-Creating-a-chart)
+- [Development](https://github.com/k8s-at-home/charts/wiki/Common-library:-Development)
+  - [Dependencies](https://github.com/k8s-at-home/charts/wiki/Common-library:-Dependencies)
+  - [Creating a chart](https://github.com/k8s-at-home/charts/wiki/Common-library:-Creating-a-chart)
 
 ##### Features
 
