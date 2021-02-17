@@ -2,6 +2,7 @@
 
 #### Common library
 
+- [Home](https://github.com/k8s-at-home/charts/wiki)
 - [Background](https://github.com/k8s-at-home/charts/wiki/Common-library:-Background)
 - [Development](https://github.com/k8s-at-home/charts/wiki/Common-library:-Development)
   - [Dependencies](https://github.com/k8s-at-home/charts/wiki/Common-library:-Dependencies)
