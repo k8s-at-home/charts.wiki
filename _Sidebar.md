@@ -1,4 +1,4 @@
-### Common library chart
+### ⎈ Helm Charts ⎈
 
 #### Getting started
 
