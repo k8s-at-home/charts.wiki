@@ -1,1 +1,1 @@
-# Common library: Add ons
+There are currently two support add-ons.
