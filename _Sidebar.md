@@ -4,6 +4,10 @@
 
 - [Background](https://github.com/k8s-at-home/charts/wiki/Common-library:-Background)
 
+#### Development
+
+- [Creating a chart](https://github.com/k8s-at-home/charts/wiki/Common-library:-Creating-a-chart)
+
 #### Features
 
 #### Examples
