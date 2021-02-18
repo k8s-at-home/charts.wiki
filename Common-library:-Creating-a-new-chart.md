@@ -4,12 +4,16 @@ First be sure to checkout the many charts that already use this like [qBittorren
 
 Include this chart as a dependency in your `Chart.yaml` e.g.
 
+First be sure to checkout the many charts that already use this like [qBittorrent](../qbittorrent/), [node-red](../node-red/) or the many others in this repository.
+
+Include this chart as a dependency in your `Chart.yaml` e.g.
+
 ```yaml
 # Chart.yaml
 dependencies:
 - name: common
-  version: {{ template "chart.version" . }}
-  repository: {{ template "custom.helm.url" . }}
+  version: 3.0.1 # make sure to use the latest common library version available
+  repository: https://k8s-at-home.com/charts/
 ```
 Write a `values.yaml` with some basic defaults you want to present to the user e.g.
 
@@ -63,10 +67,10 @@ service:
 Add files to the `templates` folder.
 ```yaml
 # templates/common.yaml
-{{"{{"}} include "common.all . {{"}}"}}
+{{ include "common.all . }}
 
 # templates/NOTES.txt
-{{"{{"}} include "common.notes.defaultNotes" . {{"}}"}}
+{{ include "common.notes.defaultNotes" . }}
 ```
 
 If testing locally make sure you update the dependencies with:
