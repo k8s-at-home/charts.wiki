@@ -4,7 +4,7 @@ We unit test our common library, while it isn't near complete coverage but it do
 
 Running these tests can be done any way you like. In this document we describe two approaches: directly on your development machine, or through a Dockerized development container in [Visual Studio Code](https://code.visualstudio.com).
 
-### Without using Visual Studio Code
+#### Without using Visual Studio Code
 
 First set up the environment:
 
@@ -19,11 +19,11 @@ Run the tests:
 $ bundle exec m -r test/charts
 ```
 
-### Using Visual Studio Code
+#### Using Visual Studio Code
 
 Our repo comes with a Visual Studio Code [development container](https://code.visualstudio.com/docs/remote/containers) definition and `launch.json` that allow you to quickly set up an environment in which you can run the tests.
 
-#### Prerequisites
+##### Prerequisites
 
 - Visual Studio Code is installed
 - Docker is installed and running
@@ -31,7 +31,7 @@ Our repo comes with a Visual Studio Code [development container](https://code.vi
 
 For more details, please refer to the [official documentation](https://code.visualstudio.com/docs/remote/containers#_system-requirements).
 
-#### Running tests
+##### Running tests
 
 Once Visual Studio Code is set up, and you open the `charts` workspace, you will see a popup asking if you wish to re-open the workspace in a development container:
 
@@ -51,7 +51,7 @@ To run or debug the unit tests, click the "Run" button on the left sidebar and s
 
 Next, press the green "Play" icon. This will start the tests show the outcome in a terminal window.
 
-### Output
+#### Output
 
 A successful test will output something like the following...
 
