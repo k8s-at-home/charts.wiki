@@ -2,9 +2,13 @@
 
 We unit test our common library, while it isn't near complete coverage but it does offer some basic checks.
 
-Running these tests can be done any way you like. In this document we describe two approaches: directly on your development machine, or through a Dockerized development container in [Visual Studio Code](https://code.visualstudio.com).
+Running these tests can be done any way you like. In this document we describe a number of approaches: 
 
-#### Without using Visual Studio Code
+* [Directly on your development machine](#directly-on-your-development-machine)
+* [Through a development container in Visual Studio Code](#using-visual-studio-code)
+* [Using a local Docker container](#using-a-local-docker-container)
+
+#### Directly on your development machine
 
 First set up the environment:
 
@@ -50,6 +54,32 @@ To run or debug the unit tests, click the "Run" button on the left sidebar and s
 * _UnitTest - all spec files_: This configuration will run the all test files in the `test/charts` folder.
 
 Next, press the green "Play" icon. This will start the tests show the outcome in a terminal window.
+
+#### Using a local Docker container
+
+The [Visual Studio Code development container](#using-visual-studio-code) can also be leveraged without using Visual Studio Code.
+
+##### Prerequisites
+
+- Docker is installed and running
+- You have the charts repo root folder opened in your shell of choice. The commands in this article assume you are running a Bash-compatible shell.
+
+##### Running tests
+
+The first step is to build the development container image containing the required tools. This step only needs to be done once. 
+To build the container, run this command in your shell:
+
+```console
+docker build -t k8s-at-home/charts-unit-test -f .devcontainer/Dockerfile .
+```
+
+When you wish to run the tests, run this command in your shell:
+
+```console
+docker run --rm -it -v $(pwd):/charts --entrypoint "/bin/bash" -w /charts k8s-at-home/charts-unit-test -l -c "bundle exec m -r ./test/charts"
+```
+
+This will create a container with the charts repo root folder mounted to `/charts` and execute all the test files in the `test/charts` folder.
 
 #### Output
 
