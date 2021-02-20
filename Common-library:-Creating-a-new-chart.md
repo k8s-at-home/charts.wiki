@@ -1,10 +1,21 @@
 ### Overview
 
-First be sure to checkout the many charts that already use this like [qBittorrent](../qbittorrent/), [node-red](../node-red/) or the many others in this repository.
+To create a new chart, run the following:
 
-Include this chart as a dependency in your `Chart.yaml` e.g.
+``` shell
+# Clone
+git clone
+cd charts
+sh -c "$(curl --location https://taskfile.dev/install.sh)" -- -d -b .bin
 
-First be sure to checkout the many charts that already use this like [qBittorrent](../qbittorrent/), [node-red](../node-red/) or the many others in this repository.
+# Create chart
+PATH=$PATH:$PWD/.bin
+task deps:install
+task chart:create CHART=chart_name
+# Don't forgot edit some chart informations in charts/char_name/Chart.yaml and charts/char_name/values.yaml
+```
+
+Second, be sure to checkout the many charts that already use this like [qBittorrent](../qbittorrent/), [node-red](../node-red/) or the many others in this repository.
 
 Include this chart as a dependency in your `Chart.yaml` e.g.
 
@@ -77,4 +88,24 @@ If testing locally make sure you update the dependencies with:
 
 ```bash
 helm dependency update
+```
+
+If making local changes to the `common` library, the test chart may reference the the development chart
+
+```yaml
+# common-test/Chart.yaml
+...
+dependencies:
+- name: common
+  version: <new version>
+  repository: file://.../common
+...
+```
+
+Be sure to lint your chart to check for any errors.
+
+```shell
+# Linting
+task chart:lint CHART=chart_name
+task chart:ct-lint CHART=chart_name
 ```
