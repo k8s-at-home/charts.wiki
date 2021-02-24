@@ -70,13 +70,13 @@ The first step is to build the development container image containing the requir
 To build the container, run this command in your shell:
 
 ```console
-docker build -t k8s-at-home/charts-unit-test -f .devcontainer/Dockerfile .
+$ docker build -t k8s-at-home/charts-unit-test -f .devcontainer/Dockerfile .
 ```
 
 When you wish to run the tests, run this command in your shell:
 
 ```console
-docker run --rm -it -v $(pwd):/charts --entrypoint "/bin/bash" -w /charts k8s-at-home/charts-unit-test -l -c "bundle exec m -r ./test/charts"
+$ docker run --rm -it -v $(pwd):/charts --entrypoint "/bin/bash" -w /charts k8s-at-home/charts-unit-test -l -c "bundle exec m -r ./test/charts"
 ```
 
 This will create a container with the charts repo root folder mounted to `/charts` and execute all the test files in the `test/charts` folder.
