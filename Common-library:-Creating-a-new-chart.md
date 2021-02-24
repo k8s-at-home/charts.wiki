@@ -4,14 +4,14 @@ To create a new chart, run the following:
 
 ``` shell
 # Clone
-git clone
-cd charts
-sh -c "$(curl --location https://taskfile.dev/install.sh)" -- -d -b .bin
+$ git clone
+$ cd charts
+$ sh -c "$(curl --location https://taskfile.dev/install.sh)" -- -d -b .bin
 
 # Create chart
-PATH=$PATH:$PWD/.bin
-task deps:install
-task chart:create CHART=chart_name
+$ PATH=$PATH:$PWD/.bin
+$ task deps:install
+$ task chart:create CHART=chart_name
 # Don't forgot edit some chart informations in charts/char_name/Chart.yaml and charts/char_name/values.yaml
 ```
 
@@ -21,10 +21,12 @@ Include this chart as a dependency in your `Chart.yaml` e.g.
 
 ```yaml
 # Chart.yaml
+...
 dependencies:
 - name: common
   version: 3.0.1 # make sure to use the latest common library version available
   repository: https://k8s-at-home.com/charts/
+...
 ```
 Write a `values.yaml` with some basic defaults you want to present to the user e.g.
 
@@ -84,13 +86,13 @@ Add files to the `templates` folder.
 {{ include "common.notes.defaultNotes" . }}
 ```
 
-If testing locally make sure you update the dependencies with:
+If testing locally, make sure you update the dependencies with from the chart directory:
 
 ```bash
-helm dependency update
+$ helm dependency update
 ```
 
-If making local changes to the `common` library, the test chart may reference the the development chart
+If making local changes to the `common` library, the test chart may reference the local development chart:
 
 ```yaml
 # common-test/Chart.yaml
@@ -106,6 +108,6 @@ Be sure to lint your chart to check for any errors.
 
 ```shell
 # Linting
-task chart:lint CHART=chart_name
-task chart:ct-lint CHART=chart_name
+$ task chart:lint CHART=chart_name
+$ task chart:ct-lint CHART=chart_name
 ```
