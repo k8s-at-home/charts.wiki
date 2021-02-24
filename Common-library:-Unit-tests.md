@@ -29,9 +29,9 @@ Our repo comes with a Visual Studio Code [development container](https://code.vi
 
 #### Prerequisites
 
-- Visual Studio Code is installed
-- Docker is installed and running
-- The "Remote - Containers" extension is installed and enabled in Visual Studio Code
+- Visual Studio Code is installed.
+- Docker is installed and running.
+- The "Remote - Containers" extension is installed and enabled in Visual Studio Code.
 
 For more details, please refer to the [official documentation](https://code.visualstudio.com/docs/remote/containers#_system-requirements).
 
@@ -61,7 +61,7 @@ The [Visual Studio Code development container](#using-visual-studio-code) can al
 
 #### Prerequisites
 
-- Docker is installed and running
+- Docker is installed and running.
 - You have the charts repo root folder opened in your shell of choice. The commands in this article assume you are running a Bash-compatible shell.
 
 #### Running tests
