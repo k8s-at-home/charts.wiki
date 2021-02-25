@@ -1,5 +1,7 @@
 ### Overview
 
+#### Getting started
+
 To create a new chart, run the following:
 
 ``` shell
@@ -28,6 +30,9 @@ dependencies:
   repository: https://k8s-at-home.com/charts/
 ...
 ```
+
+#### Values
+
 Write a `values.yaml` with some basic defaults you want to present to the user e.g.
 
 ```yaml
@@ -77,14 +82,50 @@ service:
 ...
 ```
 
-Add files to the `templates` folder.
-```yaml
-# templates/common.yaml
-{{ include "common.all . }}
+#### Templates
 
-# templates/NOTES.txt
+##### Basic
+
+In its most basic form a new chart can consist of two simple files in the `templates` folder. This will automatically render everything, based only on what is (or isn't) present in `values.yaml`.
+
+**`templates/common.yaml`**:
+```yaml
+{{ include "common.all . }}
+```
+**`templates/NOTES.txt`**:
+```yaml
 {{ include "common.notes.defaultNotes" . }}
 ```
+
+##### Advanced
+
+Sometimes it is not required to implement additional logic in a chart that you do not wish to expose through settings in `values.yaml`. For example, when you want to always mount a Secret or configMap as a volume in the Pod. In that case it is also possible to write more advanced template files. 
+
+**`templates/common.yaml`**:
+```yaml
+{{/* First Make sure all variables are set and merged properly */}}
+{{- include "common.values.setup" . }}
+
+{{/* Append a configMap to the additionalVolumes */}}
+{{- define "myapp.configmap.volume" -}}
+name: myapp-settings
+configMap:
+  name: {{ template "common.names.fullname" . }}-settings
+{{- end -}}
+
+{{- $volume := include "myapp.configmap.volume" . | fromYaml -}}
+{{- if $volume -}}
+    {{- $additionalVolumes := append .Values.additionalVolumes $volume }}
+    {{- $_ := set .Values "additionalVolumes" (deepCopy $additionalVolumes) -}}
+{{- end -}}
+
+{{/* Render the templates */}}
+{{ include "common.all" . }}
+```
+
+An actual example of this can be found in the [zigbee2mqtt](../zigbee2mqtt/) chart.
+
+#### Testing
 
 If testing locally, make sure you update the dependencies with from the chart directory:
 
